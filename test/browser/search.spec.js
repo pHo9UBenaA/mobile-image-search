@@ -15,6 +15,13 @@ test.beforeEach(async ({ context }) => {
   await context.route(lensUpload, (route) => route.abort());
 });
 
+test('keeps the dark theme even when the device prefers light mode', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+
+  await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark');
+});
+
 // WebKit's request interception does not expose the uploaded file bytes.
 const testWithUploadReceiver = test.extend({
   uploadReceiver: async ({}, use) => {
