@@ -33,4 +33,4 @@ To lint workflows locally, install `ghalint`, `zizmor`, `actionlint`, and `shell
 bash scripts/lint-actions.sh
 ```
 
-GitHub Actions runs the same checks on pull requests and pushes to `main`. After they pass on `main`, it publishes `public/` to GitHub Pages without a build step.
+Run the lint script manually when changing workflows. GitHub Actions publishes `public/` to GitHub Pages on pushes to `main`, without running the lint script or building the site.

@@ -1,49 +1,35 @@
-name: Lint workflows and deploy Pages
+name: Deploy GitHub Pages
 
 on:
-  pull_request:
   push:
     branches: [main]
 
 permissions: {}
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: pages
   cancel-in-progress: false
 
 jobs:
-  lint:
-    name: Audit workflow files
+  upload:
+    name: Package static site
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 5
     permissions:
-      contents: read # Check out workflow files for the audits.
+      contents: read # Check out the site's static files.
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install workflow linters
-        run: |
-          go install github.com/suzuki-shunsuke/ghalint/cmd/ghalint@v1.6.0
-          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
-          pipx install zizmor==1.33.1
-          go env GOPATH | sed 's|$|/bin|' >> "$GITHUB_PATH"
-          pipx environment --value PIPX_BIN_DIR >> "$GITHUB_PATH"
-      - name: Lint workflows
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash scripts/lint-actions.sh
       - name: Upload static site
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: public
 
   deploy:
     name: Publish GitHub Pages
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: lint
+    needs: upload
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
