@@ -75,31 +75,42 @@ button {
   box-sizing: border-box;
   inline-size: 100%;
   min-inline-size: 0;
-  min-block-size: 3rem;
   color: inherit;
   font: inherit;
 }
 
-button,
+input,
 input::file-selector-button {
   min-block-size: 3rem;
+}
+
+button,
+input::file-selector-button {
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--muted);
   border-radius: 0.25rem;
-  color: inherit;
-  font: inherit;
   cursor: pointer;
 }
 
 input::file-selector-button {
   margin-inline-end: 0.5rem;
+  color: inherit;
   background: var(--button);
+  font: inherit;
 }
 
 button {
+  min-block-size: 44px;
   border-color: var(--accent);
   background: var(--action);
   font-weight: 600;
+}
+
+@media (min-width: 37.5rem) {
+  button {
+    inline-size: auto;
+    justify-self: start;
+  }
 }
 
 button:hover,
