@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light dark;
+  font: 100% / 1.5 system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+}
+
+main {
+  max-inline-size: 32rem;
+  margin: 2rem auto;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.2;
+}
+
+form {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1.5rem;
+  padding: 1rem;
+  border: 1px solid GrayText;
+  border-radius: 1rem;
+}
+
+label {
+  font-weight: 650;
+}
+
+input,
+button {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 3rem;
+  font: inherit;
+}
+
+input::file-selector-button {
+  min-block-size: 3rem;
+  font: inherit;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #174ea6;
+  color: white;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+form p {
+  margin: 0;
+}
+
+#image-error {
+  font-weight: 650;
+}

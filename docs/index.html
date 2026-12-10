@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Lens rejects uploads that send this site's origin. -->
+  <meta name="referrer" content="no-referrer">
+  <title>Search Google with an image</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="search.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Search Google with an image</h1>
+    <p>Choose one photo to look for similar images or find where it appears online.</p>
+
+    <form id="image-search" action="https://lens.google.com/upload" method="post" enctype="multipart/form-data">
+      <div>
+        <label for="image">Choose an image</label>
+        <input id="image" name="encoded_image" type="file" accept="image/*" required aria-describedby="image-error">
+        <p id="image-error" role="alert"></p>
+      </div>
+      <button type="submit" aria-describedby="upload-note">Search with Google Lens</button>
+      <p id="upload-note">Your image is sent directly to Google when you press the search button.</p>
+    </form>
+
+    <p><a href="https://support.google.com/websearch/answer/1325808">Other ways to search with an image</a></p>
+  </main>
+</body>
+</html>
