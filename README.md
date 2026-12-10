@@ -23,4 +23,14 @@ npx playwright install chromium webkit
 npm run test:browser
 ```
 
-The browser tests do not send files to Google. GitHub Pages publishes `docs/` from `main` without a build step.
+The browser tests do not send files to Google.
+
+## Workflow checks and deployment
+
+To lint workflows locally, install `ghalint`, `zizmor`, `actionlint`, and `shellcheck`, then authenticate with `gh auth login` or set `GH_TOKEN`:
+
+```sh
+bash scripts/lint-actions.sh
+```
+
+GitHub Actions runs the same checks on pull requests and pushes to `main`. After they pass on `main`, it publishes `public/` to GitHub Pages without a build step.

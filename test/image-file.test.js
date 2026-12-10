@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fc from 'fast-check';
 import { test } from 'vitest';
-import { isNonEmptyImage } from '../docs/image-file.js';
+import { isNonEmptyImage } from '../public/image-file.js';
 
 test('accepts a non-empty phone photo', () => {
   assert.equal(isNonEmptyImage(new File(['photo'], 'photo.heic', { type: 'image/heic' })), true);

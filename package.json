@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite docs --host 127.0.0.1 --strictPort",
+    "dev": "vite public --host 127.0.0.1 --strictPort",
     "test": "vitest run",
     "test:browser": "playwright test"
   },
